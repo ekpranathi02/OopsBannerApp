@@ -1,48 +1,64 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class OopsBannerApp {
-    public static String[] getOPattern() {
-        return new String[] {
+    public static Map<Character, String[]> getCharacterPatterns() {
+
+        Map<Character, String[]> patternMap = new HashMap<>();
+
+        patternMap.put('O', new String[]{
             "  ******    ",
             " *      *   ",
             "*        *  ",
             "*        *  ",
             "*        *  ",
             " *      *   ",
-            "  ******    ",
-        };
-    }
-    
-    public static String[] getPPattern() {
-        return new String[] {
+            "  ******    "
+        });
+
+        patternMap.put('P', new String[]{
             "******    ",
             "*     *   ",
             "*     *   ",
             "******    ",
             "*         ",
             "*         ",
-            "*         ",
-        };
-    }
-    public static String[] getSPattern() {
-        return new String[] {
+            "*         "
+        });
+
+        patternMap.put('S', new String[]{
             "  ******   ",
             " *         ",
             " *         ",
             "  ******   ",
             "        *  ",
             "        *  ",
-            "  ******   ",
-        };
+            "  ******   "
+        });
+
+        return patternMap;
     }
-    
-     public static void main(String[] args) {
+    public static void printBanner(String word, Map<Character, String[]> patterns) {
 
-        String[] o = getOPattern();
-        String[] p = getPPattern();
-        String[] s = getSPattern();
+        int height = 7;
 
-        // Printing O O P S
-        for (int i = 0; i < o.length; i++) {
-            System.out.println(o[i] + "  " + o[i] + "  " + p[i] + "  " + s[i]);
+        for (int i = 0; i < height; i++) {
+
+            for (char c : word.toCharArray()) {
+                String[] pattern = patterns.get(c);
+                System.out.print(pattern[i] + "  ");
+            }
+
+            System.out.println();
         }
+    }
+
+    public static void main(String[] args) {
+
+        Map<Character, String[]> patternMap = getCharacterPatterns();
+
+        String bannerWord = "OOPS";
+
+        printBanner(bannerWord, patternMap);
     }
 }
