@@ -10,17 +10,7 @@ public class OopsBannerApp {
             "  ******    ",
         };
     }
-    public static String[] getO2Pattern() {
-        return new String[] {
-            "  ******    ",
-            " *      *   ",
-            "*        *  ",
-            "*        *  ",
-            "*        *  ",
-            " *      *   ",
-            "  ******    ",
-        };
-    }
+    
     public static String[] getPPattern() {
         return new String[] {
             "******    ",
@@ -44,13 +34,15 @@ public class OopsBannerApp {
         };
     }
     
-    public static void main(String[] args) {
-        String[] o1 = getOPattern();
-        String[] o2 = getO2Pattern();
+     public static void main(String[] args) {
+
+        String[] o = getOPattern();
         String[] p = getPPattern();
         String[] s = getSPattern();
-        for(int i = 0; i < 9; i++) {
-            System.out.println(o1[i] + o2[i] + p[i] + s[i]);
+
+        // Printing O O P S
+        for (int i = 0; i < o.length; i++) {
+            System.out.println(o[i] + "  " + o[i] + "  " + p[i] + "  " + s[i]);
         }
     }
 }
